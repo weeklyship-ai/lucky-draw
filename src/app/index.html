@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!--#include _head.html-->
+<title>抽獎｜尾牙抽獎機</title>
+<meta name="description" content="貼上名單、排好獎項，在大螢幕上抽獎。名單只存在你的裝置。">
+<link rel="canonical" href="https://weeklyship-ai.github.io/lucky-draw/app/">
+<meta name="robots" content="noindex">
+</head>
+<body class="app" data-view="names">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="app-top">
+  <div class="app-top-in">
+    <a class="brand" href="/lucky-draw/?home"><img src="/lucky-draw/icon-192.png" alt="" width="28" height="28">尾牙抽獎機</a>
+    <span class="saved" id="saved" aria-live="polite"></span>
+    <button class="btn sm" id="install" type="button" hidden>安裝成 App</button>
+    <button class="icon-btn" id="theme" type="button" aria-label="切換深色／淺色模式" title="切換深色／淺色模式"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+  </div>
+  <nav class="tabs" aria-label="切換畫面">
+    <button type="button" class="tab" data-view="names" aria-pressed="true">名單 <span class="tab-n" id="tabNames">0</span></button>
+    <button type="button" class="tab" data-view="prizes" aria-pressed="false">獎項<span class="xs-hide">與規則</span> <span class="tab-n" id="tabPrizes">0</span></button>
+    <button type="button" class="tab mob" data-view="stage" aria-pressed="false">抽獎</button>
+    <button type="button" class="tab mob" data-view="results" aria-pressed="false">結果 <span class="tab-n" id="tabResults">0</span></button>
+  </nav>
+</header>
+
+<main id="main" class="app-wrap">
+  <aside class="side">
+    <section class="panel" id="pNames" aria-labelledby="hNames">
+      <div class="panel-h"><h2 id="hNames">名單</h2><span class="count" id="nameCount">0 人</span></div>
+      <label class="lbl" for="names">一行一人，可以從 Excel 整欄貼上</label>
+      <textarea id="names" spellcheck="false" autocomplete="off" placeholder="王小明&#10;陳怡君, 行政部&#10;林志豪, 業務部&#10;（逗號或 Tab 後面的內容會當成部門）"></textarea>
+      <p class="msg" id="nameMsg" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn sm" id="sample" type="button">放入範例</button>
+        <button class="btn sm" id="numToggle" type="button" aria-expanded="false" aria-controls="numBox">產生號碼</button>
+        <button class="btn sm ghost" id="clearNames" type="button">清空名單</button>
+      </div>
+      <div class="numbox" id="numBox" hidden>
+        <p class="hint">適合摸彩券：產生連號，取代目前的名單。</p>
+        <div class="num-grid">
+          <div><label class="lbl" for="numFrom">從</label><input type="number" id="numFrom" inputmode="numeric" min="0" value="1"></div>
+          <div><label class="lbl" for="numTo">到</label><input type="number" id="numTo" inputmode="numeric" min="0" value="100"></div>
+          <div><label class="lbl" for="numPrefix">前綴（選填）</label><input type="text" id="numPrefix" maxlength="10" placeholder="例如 A"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="numPad" checked> 補零（001、002…）</label>
+        <div class="row"><button class="btn sm primary" id="numGo" type="button">產生號碼</button><span class="msg" id="numMsg" aria-live="polite"></span></div>
+      </div>
+    </section>
+
+    <section class="panel" id="pPrizes" aria-labelledby="hPrizes">
+      <label class="lbl" for="title">活動名稱（會顯示在舞台上，選填）</label>
+      <input type="text" id="title" maxlength="40" autocomplete="off" placeholder="例如：2027 年終尾牙">
+      <div class="panel-h" style="margin-top:18px"><h2 id="hPrizes">獎項</h2><span class="count" id="prizeCount">0 名</span></div>
+      <label class="lbl" for="prizes">一行一個獎項，數量寫在最後；照順序抽</label>
+      <textarea id="prizes" class="short" spellcheck="false" autocomplete="off" placeholder="參加獎 全聯禮券 500 元 ×20&#10;三獎 氣炸鍋 ×3&#10;二獎 Switch ×2&#10;頭獎 現金 66,666 元"></textarea>
+      <p class="msg" id="prizeMsg" aria-live="polite"></p>
+      <ol class="plist" id="plist" aria-label="獎項進度"></ol>
+
+      <h2 class="sub-h">規則</h2>
+      <label class="check"><input type="checkbox" id="optUnique" checked> 一人只能中一次</label>
+      <fieldset class="seg-field">
+        <legend class="lbl">滾動節奏</legend>
+        <div class="seg" id="optSpeed">
+          <label><input type="radio" name="speed" value="fast"><span>快</span></label>
+          <label><input type="radio" name="speed" value="normal" checked><span>標準</span></label>
+          <label><input type="radio" name="speed" value="slow"><span>慢</span></label>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="optSound" checked> 音效</label>
+      <div class="row danger-row">
+        <button class="btn sm" id="resetDraws" type="button">重新開始（清除得獎紀錄）</button>
+        <button class="btn sm ghost" id="wipe" type="button">全部清除</button>
+      </div>
+    </section>
+  </aside>
+
+  <section class="stage-col" id="pStage" aria-label="抽獎舞台">
+    <div class="stage" id="stage">
+      <p class="stage-title" id="stTitle"></p>
+      <div class="banner"><span id="stPrize">尚未設定獎項</span></div>
+      <p class="stage-meta" id="stMeta"></p>
+      <div class="reel" id="reel">
+        <div class="slot prev" aria-hidden="true"></div>
+        <div class="slot cur"></div>
+        <div class="slot next" aria-hidden="true"></div>
+      </div>
+      <p class="win-note" id="winNote"></p>
+      <p class="sr" id="announce" aria-live="assertive" aria-atomic="true"></p>
+      <ol class="batch" id="batch" hidden aria-label="這次抽出的得獎者"></ol>
+      <div class="stage-empty" id="stEmpty" hidden></div>
+      <div class="stage-ctl">
+        <button class="btn gold xl" id="go" type="button">抽一位 <kbd>空白鍵</kbd></button>
+        <button class="btn stage-btn" id="goAll" type="button">抽完剩下的</button>
+        <button class="btn stage-btn" id="absent" type="button" disabled>沒到場，重抽</button>
+        <button class="btn stage-btn" id="undo" type="button" disabled>復原</button>
+        <label class="sr" for="prizeSel">切換獎項</label>
+        <select id="prizeSel" class="stage-sel"></select>
+        <button class="btn stage-btn" id="fs" type="button" aria-pressed="false">全螢幕</button>
+      </div>
+      <ol class="chips" id="stWinners" aria-label="這個獎項的得獎者"></ol>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </div>
+    <p class="keys">快速鍵：空白鍵或 Enter 抽獎、F 全螢幕、Z 復原、Esc 離開全螢幕</p>
+  </section>
+
+  <section class="panel results" id="pResults" aria-labelledby="hRes">
+    <div class="panel-h"><h2 id="hRes">得獎名單</h2><span class="count" id="resCount">0 人</span></div>
+    <div class="row">
+      <button class="btn sm" id="copyRes" type="button">複製文字</button>
+      <button class="btn sm" id="csvRes" type="button">下載 CSV</button>
+      <button class="btn sm" id="printRes" type="button">列印</button>
+    </div>
+    <div id="resList" class="res-list"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="dlg" id="dlg" aria-labelledby="dlgT">
+  <h2 id="dlgT"></h2>
+  <p id="dlgP"></p>
+  <div class="row end">
+    <button class="btn sm" id="dlgNo" type="button">取消</button>
+    <button class="btn sm danger" id="dlgYes" type="button">確定</button>
+  </div>
+</dialog>
+
+<footer class="foot slim">
+  <div class="container made">
+    <span><a href="/lucky-draw/terms/">服務條款</a> · <a href="/lucky-draw/privacy/">隱私權政策</a> · <a href="https://github.com/weeklyship-ai/lucky-draw">原始碼</a> · <a href="https://github.com/weeklyship-ai/lucky-draw/issues/new">意見回饋</a></span>
+    <span>🤖 <a href="https://weeklyship-ai.github.io/">WeeklyShip AI</a> 第 04 週作品・由 AI 製作</span>
+  </div>
+</footer>
+<script src="/lucky-draw/core.js"></script>
+<script src="/lucky-draw/reel.js"></script>
+<script src="/lucky-draw/app.js"></script>
+</body>
+</html>

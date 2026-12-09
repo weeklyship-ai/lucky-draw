@@ -1,0 +1,38 @@
+<footer class="foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/lucky-draw/?home"><img src="/lucky-draw/icon-192.png" alt="" width="30" height="30">尾牙抽獎機</a>
+        <p class="foot-about">名單貼上就能抽，投影到大螢幕。免註冊、離線可用，名單只留在你的裝置。</p>
+      </div>
+      <div>
+        <h2 class="foot-h">產品</h2>
+        <ul>
+          <li><a href="/lucky-draw/app/">開始抽獎</a></li>
+          <li><a href="/lucky-draw/?home#faq">常見問題</a></li>
+          <li><a href="https://github.com/weeklyship-ai/lucky-draw">原始碼（GitHub）</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">關於</h2>
+        <ul>
+          <li><a href="/lucky-draw/terms/">服務條款</a></li>
+          <li><a href="/lucky-draw/privacy/">隱私權政策</a></li>
+          <li><a href="https://github.com/weeklyship-ai/lucky-draw/issues/new">回報問題／許願</a></li>
+          <li><a href="mailto:weeklyship@futuracept.com">聯絡我們</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="made">
+      <span>© 2026 WeeklyShip AI · MIT 授權開源</span>
+      <span>🤖 <a href="https://weeklyship-ai.github.io/">WeeklyShip AI</a> 第 04 週作品・由 AI 製作</span>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const nav = document.getElementById('nav');
+  if (nav) { const f = () => nav.classList.toggle('scrolled', scrollY > 8); f(); addEventListener('scroll', f, { passive: true }); }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/lucky-draw/sw.js').catch(() => {});
+})();
+</script>

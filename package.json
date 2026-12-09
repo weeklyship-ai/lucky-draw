@@ -1,0 +1,8 @@
+{
+  "name": "lucky-draw",
+  "version": "1.0.0",
+  "description": "尾牙抽獎機: paste a name list, set prizes, draw winners on a projector. Static, no signup, works offline.",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test \"test/*.test.js\"", "build": "node build.js", "serve": "node serve.js", "deploy": "node deploy.js" }
+}

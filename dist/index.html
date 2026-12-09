@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://weeklyship-ai.github.io/lucky-draw/ 'sha256-lIbyVCBCYn6YWeyC+XF7fFPs3O6wctln5bk2XPbRJvA=' 'sha256-fw3CwsCGLBMqp18nmOIje3/wFOnuR6mXsFYxFnORBNA=' 'sha256-Y6DL/Xn6OMCBNipZcnmnEM5miJHON1eClhjY6loikKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a1428">
+<link rel="icon" type="image/png" href="/lucky-draw/icon-192.png">
+<link rel="apple-touch-icon" href="/lucky-draw/apple-touch-icon.png">
+<link rel="manifest" href="/lucky-draw/manifest.webmanifest">
+<link rel="stylesheet" href="/lucky-draw/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('luckydraw:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{if(!/[?&]home\b/.test(location.search)&&localStorage.getItem('luckydraw:state'))location.replace('/lucky-draw/app/')}catch(e){}</script>
+<title>尾牙抽獎機｜名單貼上就能抽，投影大螢幕、沒網路也能用</title>
+<meta name="description" content="尾牙、春酒、社團活動的線上抽獎工具：貼上 Excel 名單、排好獎項，在大螢幕上一個一個抽。沒到場可重抽、可復原、匯出得獎名單。免註冊、無廣告、名單不上傳、離線可用。">
+<link rel="canonical" href="https://weeklyship-ai.github.io/lucky-draw/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="尾牙抽獎機｜名單貼上就能抽">
+<meta property="og:description" content="貼上名單、排好獎項，投影到大螢幕一個一個抽。沒到場重抽、匯出得獎名單。免註冊、名單不上傳、離線可用。">
+<meta property="og:url" content="https://weeklyship-ai.github.io/lucky-draw/">
+<meta property="og:image" content="https://weeklyship-ai.github.io/lucky-draw/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="尾牙抽獎機｜名單貼上就能抽">
+<meta name="twitter:description" content="貼上名單、排好獎項，投影到大螢幕一個一個抽。免註冊、名單不上傳、離線可用。">
+<meta name="twitter:image" content="https://weeklyship-ai.github.io/lucky-draw/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"尾牙抽獎機","url":"https://weeklyship-ai.github.io/lucky-draw/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"貼上名單、排好獎項，在大螢幕上抽獎。免註冊、名單不上傳、離線可用。"}</script>
+</head>
+<body class="landing">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a class="brand" href="/lucky-draw/?home"><img src="/lucky-draw/icon-192.png" alt="" width="30" height="30">尾牙抽獎機</a>
+    <nav class="nav-links" aria-label="主選單">
+      <a href="/lucky-draw/?home#features">功能</a>
+      <a href="/lucky-draw/?home#how">怎麼用</a>
+      <a href="/lucky-draw/?home#faq">常見問題</a>
+    </nav>
+    <a class="btn primary sm" href="/lucky-draw/app/">開始抽獎</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="container hero-in">
+    <div class="hero-copy">
+      <h1>尾牙抽獎，<br>名單貼上<br>就能抽</h1>
+      <p class="lead">把 Excel 名單整欄貼進來，寫好獎項和名額，投影到大螢幕按下空白鍵。沒到場的當場重抽，抽完一鍵匯出得獎名單。</p>
+      <div class="cta">
+        <a class="btn primary lg" href="/lucky-draw/app/">開始抽獎</a>
+        <a class="btn lg" href="#how">看怎麼用</a>
+      </div>
+      <ul class="trust">
+        <li>免註冊、沒有廣告</li>
+        <li>名單不上傳</li>
+        <li>會場沒網路也能抽</li>
+      </ul>
+    </div>
+    <div class="hero-stage">
+      <div class="stage demo" id="demo">
+        <div class="banner"><span id="demoPrize">三獎・百貨禮券 1,000 元</span></div>
+        <p class="stage-meta"><span>剩 <b id="demoLeft">3</b> / 3 名</span><span>名單 48 人</span></p>
+        <div class="reel" id="demoReel" aria-hidden="true">
+          <div class="slot prev" aria-hidden="true">陳怡君</div>
+          <div class="slot cur">準備好了嗎？</div>
+          <div class="slot next" aria-hidden="true">林志豪</div>
+        </div>
+        <div class="stage-ctl"><button class="btn gold" id="demoGo" type="button">抽一位試試</button></div>
+        <ol class="chips" id="demoWinners" aria-label="示範得獎者"></ol>
+      </div>
+      <p class="hero-note">這是真的會抽的示範，名字都是虛構的。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec container" id="why">
+  <h2>福委辦抽獎，最怕這幾件事</h2>
+  <div class="pains">
+    <div class="pain"><h3>會場 Wi-Fi 掛掉</h3><p>飯店網路一到開席就塞住。這裡開過一次就存在瀏覽器裡，斷網照樣能抽。</p></div>
+    <div class="pain"><h3>筆電不小心關掉</h3><p>抽到一半重新整理，名單和得獎紀錄都還在，從剛剛那一位接著抽。</p></div>
+    <div class="pain"><h3>得獎的人不在現場</h3><p>按「沒到場，重抽」，這個名額馬上空出來，他也不會再被抽到。按錯了可以復原。</p></div>
+    <div class="pain"><h3>抽獎網站跳廣告</h3><p>投影到一半跳出廣告最尷尬。這裡沒有廣告、不用註冊，也不會要你付費解鎖人數。</p></div>
+  </div>
+</section>
+
+<section class="sec container" id="features">
+  <h2>從貼名單到匯出名單，一頁完成</h2>
+  <ul class="feat">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h5"/></svg><div><h3>Excel 名單直接貼</h3><p>一行一人，從 Excel 複製兩欄（姓名、部門）也可以，部門會顯示在名字下面。同名同姓會提醒你。沒有名單？用「產生號碼」做摸彩券 001～300。</p></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><div><h3>獎項照順序抽</h3><p>一行一個獎項，最後寫「×5」就是 5 名。照你寫的順序從小獎抽到大獎，名額滿了自動換下一個，也可以手動跳到任一個獎項。</p></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><div><h3>投影用的大字舞台</h3><p>一鍵全螢幕，名字大到最後一桌也看得清楚。主持人按空白鍵就能抽，有滾動音效和彩帶，可以選快、標準、慢三種節奏。</p></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg><div><h3>沒到場重抽、按錯可復原</h3><p>得獎者不在，按一下就取消並重抽；不小心多抽一位，按「復原」退回上一步。一次抽完剩下的名額也可以。</p></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><div><h3>匯出得獎名單</h3><p>抽完下載 CSV 給會計發獎金，或複製成文字貼到 LINE 群組公告，也能直接列印。</p></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>公平，也沒有內定</h3><p>用瀏覽器內建的安全亂數抽出，每個人機率相同。這個工具沒有任何指定得獎者的功能，原始碼公開可以檢查。</p></div></li>
+  </ul>
+</section>
+
+<section class="sec container" id="how">
+  <h2>三步驟，活動前十分鐘也來得及</h2>
+  <ol class="steps">
+    <li><h3>貼上名單</h3><p>從 Excel 複製姓名那一欄貼上，或產生摸彩券號碼。</p></li>
+    <li><h3>寫好獎項</h3><p>例如「參加獎 ×30」「頭獎 iPhone」。建議從小獎寫到大獎，壓軸放最後。</p></li>
+    <li><h3>上台抽獎</h3><p>接上投影機，按「全螢幕」，再按空白鍵。抽完匯出名單。</p></li>
+  </ol>
+</section>
+
+<section class="sec container" id="faq">
+  <h2>常見問題</h2>
+  <div class="faq">
+    <details><summary>抽獎結果真的是隨機的嗎？</summary><p>是。按下抽獎的那一刻，就用瀏覽器內建的安全亂數（crypto.getRandomValues）從還沒中獎的人裡抽出，每人機率相同。滾動畫面只是表演，結果在滾動開始前就決定了，不會因為按的時機不同而改變。</p></details>
+    <details><summary>可以讓某個人一定抽中嗎？</summary><p>不行，這個工具沒有內定或調整機率的功能。如果有人想檢查，原始碼公開在 GitHub。</p></details>
+    <details><summary>名單會被上傳嗎？</summary><p>不會。名單、獎項和得獎紀錄只存在這台裝置的瀏覽器裡，所有抽獎都在你的電腦上完成，沒有伺服器會收到任何資料。</p></details>
+    <details><summary>會場沒有網路怎麼辦？</summary><p>活動前先用同一台電腦、同一個瀏覽器打開過一次，網站就會存在瀏覽器裡。到了會場就算斷網，也能開啟、抽獎和匯出。保險起見，也可以先「安裝成 App」。</p></details>
+    <details><summary>同一個人可以中兩次嗎？</summary><p>預設一人只能中一次。如果是摸彩券（一人有多張），或想讓大家都有機會再中，可以在「獎項與規則」關掉這個限制；同一個獎項內仍不會重複。</p></details>
+    <details><summary>最多可以放多少人？</summary><p>名單最多 5,000 人、獎項最多 100 項，每個獎項最多 1,000 名，一般公司尾牙都夠用。</p></details>
+    <details><summary>中途重新整理或關掉瀏覽器會怎樣？</summary><p>每抽一位就會自動存檔。重新打開時，名單、獎項和已抽出的得獎者都還在，可以接著抽。要清掉紀錄請按「重新開始」。</p></details>
+    <details><summary>要收費嗎？</summary><p>完全免費，沒有廣告，也沒有人數限制要付費解鎖。原始碼以 MIT 授權公開。</p></details>
+  </div>
+</section>
+
+<div class="container">
+  <div class="final">
+    <h2>今年的頭獎，由空白鍵決定</h2>
+    <p>貼上名單，十分鐘後就能上台。</p>
+    <a class="btn gold lg" href="/lucky-draw/app/">開始抽獎</a>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/lucky-draw/?home"><img src="/lucky-draw/icon-192.png" alt="" width="30" height="30">尾牙抽獎機</a>
+        <p class="foot-about">名單貼上就能抽，投影到大螢幕。免註冊、離線可用，名單只留在你的裝置。</p>
+      </div>
+      <div>
+        <h2 class="foot-h">產品</h2>
+        <ul>
+          <li><a href="/lucky-draw/app/">開始抽獎</a></li>
+          <li><a href="/lucky-draw/?home#faq">常見問題</a></li>
+          <li><a href="https://github.com/weeklyship-ai/lucky-draw">原始碼（GitHub）</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">關於</h2>
+        <ul>
+          <li><a href="/lucky-draw/terms/">服務條款</a></li>
+          <li><a href="/lucky-draw/privacy/">隱私權政策</a></li>
+          <li><a href="https://github.com/weeklyship-ai/lucky-draw/issues/new">回報問題／許願</a></li>
+          <li><a href="mailto:weeklyship@futuracept.com">聯絡我們</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="made">
+      <span>© 2026 WeeklyShip AI · MIT 授權開源</span>
+      <span>🤖 <a href="https://weeklyship-ai.github.io/">WeeklyShip AI</a> 第 04 週作品・由 AI 製作</span>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const nav = document.getElementById('nav');
+  if (nav) { const f = () => nav.classList.toggle('scrolled', scrollY > 8); f(); addEventListener('scroll', f, { passive: true }); }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/lucky-draw/sw.js').catch(() => {});
+})();
+</script>
+<script src="/lucky-draw/core.js"></script>
+<script src="/lucky-draw/reel.js"></script>
+<script src="/lucky-draw/landing.js"></script>
+</body>
+</html>

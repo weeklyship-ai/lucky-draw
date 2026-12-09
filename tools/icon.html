@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;overflow:hidden;background:#7a1428}
+svg{display:block}
+</style></head><body>
+<!-- 全版（maskable 安全）：圖案在中央 60% 內。尺寸用 ?s= 指定 -->
+<svg id="i" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c1530"/><stop offset="1" stop-color="#5c0d1d"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+  <g transform="translate(256 256) scale(1.22) rotate(-12) translate(-256 -256)">
+    <path d="M136 176h240a18 18 0 0 0 0 0v44a36 36 0 0 0 0 72v44H136v-44a36 36 0 0 0 0-72z" fill="#f3c252"/>
+    <line x1="320" y1="186" x2="320" y2="326" stroke="#7a1428" stroke-width="6" stroke-dasharray="12 10"/>
+    <text x="232" y="290" text-anchor="middle" font-family="'Microsoft JhengHei','PingFang TC',sans-serif" font-weight="900" font-size="104" fill="#7a1428">抽</text>
+    <circle cx="350" cy="256" r="12" fill="#7a1428"/>
+  </g>
+</svg>
+<script>
+const s = new URLSearchParams(location.search).get('s') || 512;
+const el = document.getElementById('i'); el.setAttribute('width', s); el.setAttribute('height', s);
+</script>
+</body></html>
